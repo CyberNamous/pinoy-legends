@@ -10,7 +10,8 @@ export async function logout(){await request('/auth/logout',{method:'POST'});loc
 function external(label,url,primary=true){const safe=safeLink(url);return safe?`<a class="button${primary?'':' secondary'}" href="${esc(safe)}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`:`<span class="unconfigured-action"><button type="button" class="button${primary?'':' secondary'}" disabled aria-disabled="true">${esc(label)}</button><span class="help">Link not configured yet.</span></span>`;}
 function download(s,mobile=false){if(s.download_mode==='Hidden')return '';const cls=mobile?'mobile-download':'button download';return s.download_mode==='Testing sign-up'&&safeLink(s.download_url)?`<a class="${cls}" href="${esc(safeLink(s.download_url))}" target="_blank" rel="noopener noreferrer">${mobile?'Download':'Download'}</a>`:`<button class="${mobile?'chip mobile-download':'button download'}" data-coming-soon>Download</button>`;}
 let state,user,page=document.body.dataset.page,heroFilter='All',newsFilter='All',polling=false,deferredRender=false;
-function header(){const s=state.settings,nav=state.nav.filter(x=>x.key!=='download');const showDownload=state.nav.some(x=>x.key==='download');$('#site-header').innerHTML=`<div class="container header-inner"><a class="brand" href="/"><img src="${esc(image(s.logo_key)||'/assets/logo/logo.webp')}" alt="Pinoy Legends logo"><span><strong>${esc(s.site_title||'Pinoy Legends')}</strong><small>Official Website</small></span></a><nav class="top-nav" aria-label="Main navigation">${nav.map(n=>`<a href="${n.key==='home'?'/':'/'+esc(n.key)}" ${page===n.key?'aria-current="page"':''}>${esc(n.label)}</a>`).join('')}${[['contact','Contact'],['terms','Terms','/legal/terms'],['privacy','Privacy','/legal/privacy']].map(([k,l,h])=>`<a href="${h||'/'+k}" ${page===k?'aria-current="page"':''}>${l}</a>`).join('')}${showDownload?download(s,true):''}</nav><div class="header-actions">${user?`<details class="account"><summary>${user.avatar?`<img class="avatar" src="${esc(user.avatar)}" alt="">`:''}<span>${esc(user.username)}</span></summary><div class="account-menu"><a href="/profile">Profile</a>${user.admin?'<a href="/admin">Admin panel</a>':''}<button type="button" data-logout>Log out</button></div></details>`:'<a class="button secondary" href="/auth/login">Log in with Discord</a>'}${safeLink(s.discord_url)?`<a class="button" href="${esc(safeLink(s.discord_url))}" target="_blank" rel="noopener noreferrer">Join our Discord</a>`:''}${showDownload?download(s):''}</div></div>`;}
+let moreOpen=false;
+function header(){const s=state.settings,nav=state.nav.filter(x=>x.key!=='download');const showDownload=state.nav.some(x=>x.key==='download');const more=[['contact','Contact'],['terms','Terms','/legal/terms'],['privacy','Privacy','/legal/privacy']],moreActive=more.some(([k])=>page===k);$('#site-header').innerHTML=`<div class="container header-inner"><div class="header-top"><a class="brand" href="/"><img src="${esc(image(s.logo_key)||'/assets/logo/logo.webp')}" alt="Pinoy Legends logo"><span><strong>${esc(s.site_title||'Pinoy Legends')}</strong><small>Official Website</small></span></a><div class="header-actions">${user?`<details class="account"><summary>${user.avatar?`<img class="avatar" src="${esc(user.avatar)}" alt="">`:''}<span>${esc(user.username)}</span></summary><div class="account-menu"><a href="/profile">Profile</a>${user.admin?'<a href="/admin">Admin panel</a>':''}<button type="button" data-logout>Log out</button></div></details>`:'<a class="button secondary" href="/auth/login">Log in with Discord</a>'}${safeLink(s.discord_url)?`<a class="button" href="${esc(safeLink(s.discord_url))}" target="_blank" rel="noopener noreferrer">Join our Discord</a>`:''}${showDownload?download(s):''}</div></div><nav class="top-nav" aria-label="Main navigation"><div class="nav-tabs">${nav.map(n=>`<a href="${n.key==='home'?'/':'/'+esc(n.key)}" ${page===n.key?'aria-current="page"':''}>${esc(n.label)}</a>`).join('')}${showDownload?download(s,true):''}</div><div class="nav-more"><button type="button" class="more-toggle" id="more-toggle" aria-expanded="${moreOpen}" aria-controls="more-panel" ${moreActive?'data-active="true"':''}>More<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg></button><div class="more-panel" id="more-panel" ${moreOpen?'':'hidden'}>${more.map(([k,l,h])=>`<a href="${h||'/'+k}" ${page===k?'aria-current="page"':''}>${l}</a>`).join('')}</div></div></nav></div>`;const tab=$('.nav-tabs [aria-current="page"]');if(tab){const strip=tab.parentElement;strip.scrollLeft=Math.max(0,tab.offsetLeft-(strip.clientWidth-tab.offsetWidth)/2);}}
 function footer(){const s=state.settings;$('#site-footer').innerHTML=`<div class="container"><div class="footer-top"><a class="brand" href="/"><img src="${esc(image(s.logo_key)||'/assets/logo/logo.webp')}" alt="Pinoy Legends logo"><strong>${esc(s.site_title||'Pinoy Legends')}</strong></a><nav class="footer-links" aria-label="Legal and contact"><a href="/legal/terms">Terms of Use</a><a href="/legal/privacy">Privacy Policy</a><a href="/contact">Contact Us</a></nav><div class="socials">${[['Discord','discord_url'],['YouTube','youtube_url'],['Facebook','facebook_url'],['TikTok','tiktok_url'],['X','x_url']].filter(([,k])=>safeLink(s[k])).map(([label,k])=>`<a href="${esc(safeLink(s[k]))}" target="_blank" rel="noopener noreferrer">${label}</a>`).join('')}</div></div><div class="footer-bottom"><p>© ${new Date().getFullYear()} ${esc(s.site_title||'Pinoy Legends')}. All rights reserved.</p><p class="tagline">${esc(s.tagline||'A Filipino Dream. A Legendary Battle.')}</p></div></div>`;}
 const empty=s=>`<div class="empty">${esc(s)}</div>`;
 const FALLBACK_AVATAR='/team-avatar/PL000000000000';
@@ -87,4 +88,28 @@ if(page!=='admin'){
   header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   if (phone.addEventListener) phone.addEventListener('change', update);
   update();
+})();
+
+/* "More" dropdown (Contact / Terms / Privacy): click or tap to toggle, outside click or Escape closes. UI only. */
+(() => {
+  if (!document.getElementById('site-header')) return;
+  function setMore(open, refocus) {
+    const toggle = document.getElementById('more-toggle'), panel = document.getElementById('more-panel');
+    moreOpen = open;
+    if (!toggle || !panel) return;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (!open && refocus) toggle.focus();
+  }
+  document.addEventListener('click', e => {
+    if (e.target.closest('#more-toggle')) { setMore(!moreOpen); return; }
+    if (moreOpen && !e.target.closest('#more-panel')) setMore(false);
+    const account = document.querySelector('.account[open]');
+    if (account && !account.contains(e.target)) account.removeAttribute('open');
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (moreOpen) setMore(false, true);
+    document.querySelector('.account[open]')?.removeAttribute('open');
+  });
 })();
