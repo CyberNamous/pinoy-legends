@@ -117,6 +117,20 @@ body:not([data-page=admin]) .button:not(.secondary):focus-visible,body:not([data
 
 /* ============ home ============ */
 /* flex-wrap + flex-grow: when a neighbouring block is hidden by an admin toggle, the remaining block grows to fill the row (no dead gaps) */
+/* platform support & compatibility strip (sits under the hero; shares the Hero section's visibility toggle) */
+.home-block[data-key=hero]>section.platform-strip{@apply mt-4 grid h-auto min-w-0 gap-4 rounded-xl border border-rim p-4 shadow-hud sm:mt-5 sm:p-5 lg:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] lg:items-center lg:gap-8 lg:px-7;
+  background:linear-gradient(180deg,#0f1a50 0%,#0a1341 100%);box-shadow:inset 0 2px 0 rgb(250 204 21 / .55),var(--shadow-hud)}
+.platform-lead{@apply min-w-0;}
+.platform-lead .eyebrow{@apply mb-1;}
+.platform-lead h2{@apply m-0 font-display text-xl font-black uppercase italic tracking-wide sm:text-2xl;}
+.platform-list{@apply m-0 grid min-w-0 list-none grid-cols-1 gap-2.5 p-0 sm:grid-cols-3 sm:gap-3;}
+.platform-list li{@apply flex min-w-0 items-start gap-3 rounded-xl border border-white/5 bg-night/60 p-3 transition-colors hover:border-gold/40;}
+.platform-icon{@apply grid size-10 shrink-0 place-items-center rounded-lg border border-gold/30 bg-gold/10 text-gold;}
+.platform-icon svg{@apply size-5;}
+.platform-text{@apply flex min-w-0 flex-col gap-0.5;}
+.platform-text strong{@apply font-display text-[15px] font-extrabold uppercase tracking-wide text-white [overflow-wrap:anywhere];}
+.platform-text small{@apply text-[13px] leading-snug text-[var(--muted)] [overflow-wrap:anywhere];}
+
 .home-grid{@apply flex flex-wrap gap-4 sm:gap-5;}
 .home-grid:empty{display:none}
 .home-block{@apply min-w-0 basis-full;}

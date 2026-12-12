@@ -1,0 +1,156 @@
+/* =====================================================================
+   Pinoy Legends — admin panel visuals (Tailwind @apply, scoped to [data-page=admin])
+   Styling only: every selector targets markup that admin.js / admin/index.html already emit.
+   Replaces the old standalone site/css/admin.css.
+   Chamfered gold HUD = focal items only (page banner, active nav item, primary CTAs, active filter chip).
+   Everything dense (rows, forms, lists, dialogs) stays in rounded-xl navy containers.
+   ===================================================================== */
+@layer components {
+
+/* ---------- shell ---------- */
+[data-page=admin]{@apply min-h-dvh;}
+
+/* top bar: gold trim along the bottom, like the public header */
+[data-page=admin] .admin-top{@apply relative z-40 flex flex-wrap items-center justify-between gap-x-3 gap-y-2 px-4 py-3 sm:px-6 md:sticky md:top-0 md:h-[4.75rem] md:flex-nowrap md:py-0;
+  background-image:linear-gradient(180deg,rgb(6 13 46 / .97),rgb(8 18 58 / .95))}
+[data-page=admin] .admin-top::after{content:"";@apply pointer-events-none absolute inset-x-0 -bottom-px h-[3px];
+  background:linear-gradient(90deg,transparent 0,#a16207 6%,#facc15 22%,#fde68a 50%,#facc15 78%,#a16207 94%,transparent 100%);
+  clip-path:polygon(0 100%,10px 0,calc(100% - 10px) 0,100% 100%)}
+[data-page=admin] .admin-top .brand{@apply min-w-0 flex-[1_1_12rem];}
+[data-page=admin] .admin-top .brand strong{@apply flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 text-sm sm:text-base;}
+/* the "Admin" word becomes the gold ADMIN PANEL badge from the mockup */
+[data-page=admin] .admin-top .brand em{@apply inline-flex items-center rounded-full border border-gold/60 bg-gold/10 px-2.5 py-0.5 font-sans text-[10px] font-extrabold not-italic uppercase tracking-[.14em] text-gold sm:text-[11px];}
+[data-page=admin] .admin-top .brand em::after{content:"\a0Panel"}
+[data-page=admin] .admin-top .actions{@apply min-w-0 shrink-0 justify-end gap-2;}
+[data-page=admin] .admin-top .identity{@apply hidden max-w-[16rem] truncate rounded-full border border-rim bg-white/5 px-3.5 py-1.5 text-sm font-semibold text-[var(--soft)] lg:inline-block;}
+[data-page=admin] .admin-top .button,[data-page=admin] .admin-top button{@apply min-h-10 px-3.5 py-2 text-[13px] sm:text-sm;}
+
+/* layout: tabs on phones, left rail from md */
+[data-page=admin] .admin-layout{@apply block md:grid md:grid-cols-[14.5rem_minmax(0,1fr)] xl:grid-cols-[16.5rem_minmax(0,1fr)];}
+[data-page=admin] .admin-sidebar{@apply z-30 min-w-0 border-b border-rim px-3 py-2.5 backdrop-blur-md max-md:sticky max-md:top-0 md:sticky md:top-[4.75rem] md:h-[calc(100dvh-4.75rem)] md:overflow-y-auto md:border-b-0 md:border-r md:px-3 md:py-5;
+  background:linear-gradient(180deg,rgb(8 18 58 / .97) 0%,rgb(6 12 42 / .95) 55%,rgb(4 10 34 / .9) 100%),url(/assets/banner.webp) 62% bottom/auto 45% no-repeat,var(--color-night)}
+@media(max-width:767.98px){[data-page=admin] .admin-sidebar{background:rgb(6 13 46 / .96)}}
+[data-page=admin] .mobile-menu-label{@apply sr-only;}
+[data-page=admin] .admin-menu{@apply flex min-w-0 items-center gap-2 overflow-x-auto pb-0.5 [scrollbar-width:none] md:block md:overflow-visible;}
+[data-page=admin] .admin-menu::-webkit-scrollbar{display:none}
+[data-page=admin] .menu-label{@apply hidden md:block px-3 pb-1.5 pt-5 font-display text-[11px] font-extrabold uppercase tracking-[.18em] text-gold/80 first:pt-0;}
+[data-page=admin] .admin-menu a{@apply relative flex min-h-11 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl border border-white/5 bg-white/[.04] px-3.5 text-sm font-semibold text-[var(--muted)] no-underline transition-colors hover:bg-indigo-400/15 hover:text-gold md:mb-1 md:border-transparent md:bg-transparent;}
+[data-page=admin] .admin-menu a::after{content:"";@apply order-first size-[18px] shrink-0 bg-current opacity-90;
+  -webkit-mask:var(--ic,none) center/contain no-repeat;mask:var(--ic,none) center/contain no-repeat}
+/* active item: chamfered solid-gold HUD tab */
+[data-page=admin] .admin-menu a[aria-current=page]{@apply hud text-ink hover:text-ink;--hud-c:10px;--hud-w:0px;--hud-fill:linear-gradient(180deg,#fde68a,#facc15 50%,#eab308);}
+[data-page=admin] .admin-menu a[aria-current=page]::after{@apply opacity-100;}
+.admin-menu a[href='#homepage']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3Cpath d='M9 22V12h6v10'/%3E%3C/svg%3E")}
+.admin-menu a[href='#announcements']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 11 18-5v12L3 14v-3z'/%3E%3Cpath d='M11.6 16.8a3 3 0 1 1-5.8-1.6'/%3E%3C/svg%3E")}
+.admin-menu a[href='#news']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Zm0 0a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2'/%3E%3Cpath d='M18 14h-8M15 18h-5M10 6h8v4h-8z'/%3E%3C/svg%3E")}
+.admin-menu a[href='#heroes']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 13c0 5-3.5 7.5-7.7 8.97a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z'/%3E%3C/svg%3E")}
+.admin-menu a[href='#creators']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21 7 14.2l-5-4.9 6.9-1z'/%3E%3C/svg%3E")}
+.admin-menu a[href='#staff']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8'/%3E%3C/svg%3E")}
+.admin-menu a[href='#inbox']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-6l-2 3h-4l-2-3H2'/%3E%3Cpath d='M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z'/%3E%3C/svg%3E")}
+.admin-menu a[href='#members']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0'/%3E%3C/svg%3E")}
+.admin-menu a[href='#access']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='7.5' cy='15.5' r='4.5'/%3E%3Cpath d='m10.7 12.3 9.8-9.8M17 6l3 3M14 9l2 2'/%3E%3C/svg%3E")}
+.admin-menu a[href='#audit']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='8' y='2' width='8' height='4' rx='1'/%3E%3Cpath d='M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M9 12h6M9 16h4'/%3E%3C/svg%3E")}
+.admin-menu a[href='#uploads']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='2'/%3E%3Ccircle cx='9' cy='9' r='2'/%3E%3Cpath d='m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21'/%3E%3C/svg%3E")}
+.admin-menu a[href='#settings']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/%3E%3C/svg%3E")}
+.admin-menu a[href='#maintenance']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z'/%3E%3C/svg%3E")}
+.admin-menu a[href='#legal']{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z'/%3E%3Cpath d='M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5'/%3E%3C/svg%3E")}
+
+[data-page=admin] .admin-main{@apply mx-auto w-full min-w-0 max-w-[1700px] p-4 sm:p-6 xl:p-8;}
+
+/* ---------- page banner (the h1 admin.js emits first in every area) ---------- */
+[data-page=admin] #admin-content>h1{@apply hud mb-0 flex min-h-24 items-end px-5 py-5 text-2xl font-black leading-tight text-white drop-shadow-[0_3px_14px_rgb(0_0_0_/_.6)] sm:min-h-32 sm:px-8 sm:py-7 sm:text-3xl xl:min-h-40 xl:text-4xl;
+  --hud-c:22px;--hud-w:2px;
+  --hud-fill:linear-gradient(100deg,#050c2b 0%,rgb(5 12 43 / .88) 40%,rgb(5 12 43 / .25) 100%),url(/assets/banner.webp) right 30%/cover no-repeat,#0a1341}
+[data-page=admin] #admin-content>.page-subtitle{@apply mb-5 mt-3 max-w-3xl border-l-2 border-gold/60 pl-3.5 text-sm text-[var(--soft)] sm:mb-6 sm:text-base;}
+[data-page=admin] .loading{@apply py-10;}
+[data-page=admin] #admin-notice.message{@apply mt-0 border-sky-300/40 bg-sky-300/10;}
+[data-page=admin] #admin-notice.message.error{@apply border-red-300/60 bg-red-400/10;}
+
+/* ---------- columns + cards ---------- */
+[data-page=admin] .admin-columns{@apply grid min-w-0 grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] xl:gap-6;}
+[data-page=admin] .admin-column{@apply grid min-w-0 content-start gap-5;}
+[data-page=admin] .card{@apply p-4 sm:p-6;}
+/* gold slash accent on card + dialog headings */
+[data-page=admin] :is(.card,dialog) h2{@apply mb-3 flex items-center gap-2.5 text-lg font-extrabold [overflow-wrap:anywhere];}
+[data-page=admin] :is(.card,dialog) h2::before{content:"";@apply h-4 w-1.5 shrink-0 -skew-x-12 bg-gold;}
+[data-page=admin] .card-heading{@apply mb-3 items-center gap-y-3;}
+[data-page=admin] .card-heading h2{@apply m-0;}
+[data-page=admin] .card h1{@apply text-xl;}
+[data-page=admin] .compact-title{@apply m-0;}
+
+/* ---------- rows ---------- */
+[data-page=admin] :is(.section-row,.item-row){@apply flex min-w-0 items-center justify-between gap-3 border-b border-white/10 py-3.5;}
+[data-page=admin] :is(.section-row,.item-row):last-child{@apply border-b-0;}
+[data-page=admin] .section-row>:first-child{@apply min-w-0 flex-1;}
+[data-page=admin] .row-name{@apply font-bold text-white [overflow-wrap:anywhere];}
+[data-page=admin] .row-help{@apply m-0 mt-0.5 text-sm text-[var(--muted)];}
+[data-page=admin] .item-body{@apply min-w-0 flex-1;}
+[data-page=admin] .item-row{@apply max-sm:flex-wrap;}
+[data-page=admin] .item-row .row-actions{@apply flex flex-wrap items-center justify-end gap-2 max-sm:w-full max-sm:justify-start;}
+[data-page=admin] .admin-list-thumb{@apply h-[66px] w-[52px] flex-none rounded-lg object-cover ring-1 ring-gold/30;}
+[data-page=admin] .item-row .art-placeholder{@apply p-1 text-[10px];}
+[data-page=admin] .nav-row .row-name{@apply flex-1;}
+
+/* homepage section manager: each section is its own rounded card, like the mockup list */
+[data-page=admin] .section-editor{@apply mb-3 rounded-xl border border-rim bg-night/60 px-3.5 py-2 transition-colors last:mb-0 hover:border-gold/40 sm:px-4;}
+[data-page=admin] .section-editor>.section-row{@apply flex-wrap border-b-0 py-2 sm:flex-nowrap;}
+[data-page=admin] .section-editor>.section-row>div:first-child{@apply max-sm:basis-[calc(100%-4.5rem)];}
+[data-page=admin] .ordering{@apply flex shrink-0 gap-1.5 max-sm:ml-auto;}
+[data-page=admin] .ordering button{@apply min-h-11 min-w-11 p-1;}
+[data-page=admin] .section-editor summary{@apply flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 rounded-lg border-t border-white/10 py-2 text-sm font-bold text-[var(--sky)] hover:text-gold;}
+[data-page=admin] .section-editor summary::-webkit-details-marker{display:none}
+[data-page=admin] .section-editor summary::after{content:"";@apply size-4 shrink-0 bg-current transition-transform duration-150;
+  -webkit-mask:var(--chev) center/contain no-repeat;mask:var(--chev) center/contain no-repeat;--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
+[data-page=admin] .section-editor details[open]>summary::after{@apply rotate-180;}
+[data-page=admin] .section-content-fields{@apply pb-4 pt-1;}
+[data-page=admin] .save-bar{@apply mb-5 mt-4 flex flex-wrap items-center gap-3;}
+
+/* ---------- toggle switch: gold track + white knob (same button, same aria-checked) ---------- */
+[data-page=admin] .switch{@apply relative inline-flex min-h-11 min-w-[52px] flex-none items-center justify-start border-0 bg-transparent p-0;}
+[data-page=admin] .switch::before{content:"";@apply absolute inset-x-0 inset-y-[9px] rounded-full bg-[var(--off)] ring-1 ring-inset ring-white/15 transition-colors duration-150;}
+[data-page=admin] .switch::after{content:"";@apply relative ml-1 size-5 rounded-full bg-[var(--muted)] shadow-md transition-[margin,background-color] duration-150;}
+[data-page=admin] .switch[aria-checked=true]::before{@apply ring-0;background:linear-gradient(180deg,#fde68a,#facc15 55%,#eab308)}
+[data-page=admin] .switch[aria-checked=true]::after{@apply ml-[28px] bg-white;}
+
+/* ---------- buttons: primary CTAs get the HUD cut here too ---------- */
+[data-page=admin] :is(button.primary,.button:not(.secondary)){@apply rounded-none shadow-gold;
+  clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+[data-page=admin] :is(button.primary,.button:not(.secondary)):focus-visible{clip-path:none}
+[data-page=admin] button.danger{@apply bg-red-400/10 hover:border-red-300 hover:bg-red-400/20 hover:text-red-200;}
+[data-page=admin] .form-actions{@apply mt-5;}
+[data-page=admin] .form-actions:not(.card){@apply flex flex-wrap items-center gap-3;}
+[data-page=admin] .actions{@apply gap-2;}
+
+/* ---------- forms ---------- */
+[data-page=admin] .edit-form{@apply grid min-w-0 gap-0;}
+[data-page=admin] .edit-form .two-fields{@apply grid grid-cols-1 gap-4 sm:grid-cols-2;}
+[data-page=admin] .edit-form .two-fields>div{@apply min-w-0;}
+[data-page=admin] label{@apply mb-1.5 mt-4 text-sm font-bold text-[var(--soft)];}
+[data-page=admin] :is(.section-row,.permission-row) label{@apply m-0;}
+[data-page=admin] select{@apply cursor-pointer;}
+[data-page=admin] .settings-form{@apply max-w-[1000px];}
+[data-page=admin] .legal-body{@apply min-h-[360px];}
+[data-page=admin] .upload-purpose{@apply max-w-[350px];}
+[data-page=admin] .admin-empty{@apply max-w-[800px];}
+[data-page=admin] .upload-widget{@apply mt-5 min-w-0 rounded-xl border border-dashed border-gold/40 bg-night/50 p-4;}
+[data-page=admin] .upload-widget label{@apply mt-3;}
+[data-page=admin] .upload-preview{@apply my-3.5 max-h-64 max-w-full rounded-lg object-contain;}
+[data-page=admin] .member-search input{@apply w-full;}
+
+/* ---------- lists: permissions, inbox, audit, access ---------- */
+[data-page=admin] .permission-grid{@apply grid grid-cols-1 gap-x-5 gap-y-1.5 md:grid-cols-2;}
+[data-page=admin] .permission-row{@apply flex min-w-0 items-center justify-between gap-4 rounded-lg bg-white/[.03] px-3 py-0.5;}
+[data-page=admin] .permission-row .switch{@apply ml-auto;}
+[data-page=admin] .inbox-item{@apply border-b border-white/10 py-5 last:border-b-0;}
+[data-page=admin] .inbox-item .actions{@apply mt-4;}
+[data-page=admin] .admin-entry{@apply mt-6 border-t border-white/10 pt-6;}
+[data-page=admin] .admin-entry h3{@apply [overflow-wrap:anywhere];}
+[data-page=admin] .admin-entry .actions{@apply mt-4;}
+[data-page=admin] .audit-row{@apply grid grid-cols-1 gap-1 border-b border-white/10 py-4 [overflow-wrap:anywhere] sm:grid-cols-[minmax(130px,1fr)_minmax(0,3fr)] sm:gap-4;}
+[data-page=admin] .audit-row time{@apply text-sm text-[var(--muted)];}
+[data-page=admin] .counter{@apply text-sm text-[var(--muted)];}
+
+/* ---------- edit dialog ---------- */
+[data-page=admin] dialog{@apply border-gold/30;}
+[data-page=admin] dialog .section-row{@apply py-2.5;}
+}

@@ -72,6 +72,7 @@
 }
 
 @import "./components.css";
+@import "./admin.css";
 
 /* admin keeps its plain, compact typography */
 @layer base{
