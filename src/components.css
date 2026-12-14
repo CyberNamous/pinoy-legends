@@ -49,24 +49,27 @@ main>h1::before,.wide-text>h1::before,article>h1::before{content:"";@apply absol
 .nav-tabs a,.nav-tabs .mobile-download,.more-toggle{@apply relative inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap border-0 bg-transparent px-3 py-2.5 font-display text-sm font-bold uppercase tracking-wide text-[var(--muted)] no-underline transition-colors hover:text-gold sm:px-4 sm:text-[15px];}
 .nav-tabs .mobile-download{@apply md:hidden;}
 /* active tab: chamfered gold frame */
-.nav-tabs a[aria-current=page],.more-toggle[data-active=true]{@apply hud text-gold;--hud-c:10px;--hud-fill:linear-gradient(180deg,#2a2a5a 0%,#141c56 55%,#0b1445 100%);}
+.nav-tabs a[aria-current=page]{@apply hud text-gold;--hud-c:10px;--hud-fill:linear-gradient(180deg,#2a2a5a 0%,#141c56 55%,#0b1445 100%);}
 
-.nav-more{@apply relative ml-1 shrink-0 pt-1;}
-.more-toggle svg{@apply size-3.5 transition-transform duration-150;}
-.more-toggle[aria-expanded=true]{@apply text-gold;}
-.more-toggle[aria-expanded=true] svg{@apply rotate-180;}
-.more-panel{@apply absolute right-0 top-full z-50 mt-2 w-56 max-w-[calc(100vw-1rem)] animate-menu-in rounded-xl border border-rim bg-panel p-1.5 shadow-2xl shadow-black/60;}
-.more-panel a{@apply flex min-h-11 items-center rounded-lg px-3 py-2.5 text-sm font-semibold text-[var(--soft)] no-underline transition-colors hover:bg-indigo-400/15 hover:text-gold;}
-.more-panel a[aria-current=page]{@apply bg-gold/10 text-gold shadow-[inset_3px_0_0_var(--color-gold)];}
 
-.account{@apply sm:relative;}
-.account summary{@apply flex min-h-10 max-w-[7.5rem] cursor-pointer list-none items-center gap-2 rounded-full border border-rim bg-white/5 py-1 pl-1 pr-3 text-sm font-bold sm:max-w-[13rem];}
-.account summary::-webkit-details-marker{display:none}
-.account summary span{@apply truncate;}
-.account[open] summary,.account summary:hover{@apply border-gold/50;}
 .avatar{@apply size-8 rounded-full bg-[var(--alt)] object-cover ring-2 ring-gold/70;}
-.account-menu{@apply absolute right-0 top-full z-[60] mt-1 sm:mt-2 w-52 max-w-[calc(100vw-1rem)] animate-menu-in rounded-xl border border-rim bg-panel p-1.5 shadow-2xl shadow-black/60;}
-.account-menu a,.account-menu button{@apply block min-h-11 w-full rounded-lg border-0 bg-transparent px-3 py-2.5 text-left text-sm font-semibold text-[var(--text)] no-underline hover:bg-indigo-400/15 hover:text-gold;}
+/* Main Menu */
+.main-menu{@apply relative shrink-0;}
+.menu-toggle{@apply inline-flex size-11 items-center justify-center rounded-full border border-gold/45 bg-white/5 text-[var(--text)] transition-colors hover:border-gold hover:text-gold;}
+.menu-toggle[aria-expanded=true]{@apply border-gold bg-gold/10 text-gold;}
+.menu-toggle svg{@apply size-5;}
+.menu-panel{@apply absolute right-0 top-full z-[60] mt-2 max-h-[calc(100dvh-6rem)] w-64 max-w-[calc(100vw-1.5rem)] animate-menu-in overflow-y-auto overscroll-contain rounded-xl border border-rim bg-panel p-1.5 shadow-2xl shadow-black/60;}
+.menu-title{@apply mb-1 border-b border-gold/25 px-3 py-2 font-display text-sm font-extrabold text-gold;}
+.menu-user{@apply flex items-center gap-2 px-3 py-2 text-sm font-bold;}
+.menu-user span{@apply truncate;}
+.menu-panel :is(a,button){@apply flex min-h-11 w-full items-center justify-between gap-2 rounded-lg border-0 bg-transparent px-3 py-2.5 text-left text-sm font-semibold text-[var(--soft)] no-underline transition-colors hover:bg-indigo-400/15 hover:text-gold focus-visible:-outline-offset-2;}
+.menu-panel a[aria-current=page]{@apply bg-gold/10 text-gold shadow-[inset_3px_0_0_var(--color-gold)];}
+.menu-panel button[aria-disabled=true]{@apply cursor-not-allowed text-[var(--muted)] hover:bg-transparent hover:text-[var(--muted)];}
+.menu-soon{@apply rounded-full border border-gold/40 px-2 py-0.5 text-[11px] font-bold text-gold;}
+#docs-toggle svg{@apply size-4 transition-transform duration-150;}
+#docs-toggle[aria-expanded=true] svg{@apply rotate-180;}
+.menu-sub{@apply ml-3 border-l border-gold/25 pl-1.5;}
+.menu-panel a.menu-discord{@apply mt-1.5 justify-center bg-gold font-extrabold text-ink hover:bg-gold-soft hover:text-ink;}
 
 /* ============ buttons, chips, badges ============ */
 .button,button.primary{@apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-transparent bg-gradient-to-b from-gold-soft/95 via-gold to-gold-deep px-5 py-2.5 text-center text-sm font-extrabold leading-tight text-ink no-underline transition hover:brightness-110 hover:text-ink sm:text-[15px];}
@@ -273,7 +276,6 @@ dialog .team-card .button{@apply mt-3.5;}
 .member-name{font-size:17px}
 .member-line{margin:10px 0}
 .pl-tick-inline{width:16px;height:16px;vertical-align:-3px;margin-left:6px}
-.account-menu a:hover,.account-menu button:hover{color:var(--yellow)}
 
 /* ============ maintenance + notice banner ============ */
 .maint-banner{background:var(--yellow);color:var(--ink);text-align:center;font-weight:700;padding:10px 16px;font-size:14px}
