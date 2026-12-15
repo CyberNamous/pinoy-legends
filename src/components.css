@@ -405,3 +405,30 @@ dialog .team-card .button{@apply mt-3.5;}
 }
 
 }
+
+/* ===== pinned announcement card, role badges, post modal ===== */
+.pin-card{display:block;cursor:pointer;color:var(--text);padding:1.25rem;transition:filter .15s ease}
+@media (min-width:40rem){.pin-card{padding:1.5rem 1.75rem}}
+.pinned-announcement{height:auto}
+.pinned-announcement .eyebrow{margin-bottom:.625rem}
+.pin-card{--hud-c:18px;--hud-w:2px;--hud-i:calc(var(--hud-c) - 2*var(--hud-w));--hud-edge:linear-gradient(135deg,#fde68a 0%,#facc15 24%,#ca8a04 52%,#eab308 78%,#fde68a 100%);--hud-fill:linear-gradient(150deg,#16246a 0%,#0b1445 65%,#080f33 100%);isolation:isolate;position:relative;background:var(--hud-edge);clip-path:polygon(var(--hud-c) 0,100% 0,100% calc(100% - var(--hud-c)),calc(100% - var(--hud-c)) 100%,0 100%,0 var(--hud-c))}
+.pin-card:before{content:"";z-index:-1;position:absolute;inset:var(--hud-w);background:var(--hud-fill);clip-path:polygon(var(--hud-i) 0,100% 0,100% calc(100% - var(--hud-i)),calc(100% - var(--hud-i)) 100%,0 100%,0 var(--hud-i))}
+.pin-card:focus-visible{clip-path:none;outline:3px solid var(--sky);outline-offset:3px}
+.pin-meta,.post-head .meta{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem .875rem}
+.pin-meta{margin-bottom:.75rem}
+.pin-meta time,.post-modal .meta time{font-size:.875rem;color:var(--muted)}
+.pin-card h3{margin:0 0 .5rem;font-size:1.25rem;line-height:1.25;font-weight:800;color:#fff;overflow-wrap:anywhere}
+@media (min-width:40rem){.pin-card h3{font-size:1.5rem}}
+.pin-excerpt{margin:0 0 1rem;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.pin-cta{display:inline-block;font-size:.875rem;font-weight:800;color:var(--yellow);transition:transform .15s ease}
+@media (hover:hover){.pin-card:hover{filter:brightness(1.08)}.pin-card:hover .pin-cta{transform:translateX(3px)}}
+.kind-badge{display:inline-flex;align-items:center;gap:.375rem;font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;line-height:1;color:var(--soft);white-space:nowrap}
+.kind-badge.official{color:#93c5fd}
+.kind-badge.developer{color:var(--yellow)}
+.kind-icon{flex:none;width:16px;height:16px;background:none}
+.post-modal-body h2{margin-top:.25rem;overflow-wrap:anywhere}
+html.modal-open{overflow:hidden}
+dialog.post-modal[open]{display:flex;flex-direction:column;padding:0;overflow:hidden}
+dialog.post-modal .dialog-top{flex:none;margin:0;padding:.75rem .75rem .5rem;border-bottom:1px solid var(--border);background:var(--card)}
+dialog.post-modal #dialog-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1.25rem}
+@media (min-width:40rem){dialog.post-modal #dialog-content{padding:1.75rem}}
