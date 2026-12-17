@@ -432,3 +432,65 @@ dialog.post-modal[open]{display:flex;flex-direction:column;padding:0;overflow:hi
 dialog.post-modal .dialog-top{flex:none;margin:0;padding:.75rem .75rem .5rem;border-bottom:1px solid var(--border);background:var(--card)}
 dialog.post-modal #dialog-content{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:1.25rem}
 @media (min-width:40rem){dialog.post-modal #dialog-content{padding:1.75rem}}
+
+/* ============ login portal (fluid) ============
+   Everything inside is sized in em from one base size: 15px on phones, then growing gently
+   (16px from 700px wide, about 18px on laptops, capped at 20px on very large screens). */
+.login-portal{font-size:15px;display:flex;justify-content:center;padding-block:clamp(.25em,3vw,2.5em)}
+.login-card{width:100%;max-width:27.5em;padding:1.35em 1.15em}
+.login-card h1{margin:0 0 .35em;font-size:1.9em}
+.login-rule{display:block;width:2.75em;height:3px;margin-bottom:1em;background:linear-gradient(90deg,#fde68a,#eab308)}
+.login-intro{margin:0 0 1.35em;font-size:1em;color:var(--soft)}
+.login-options{display:grid;gap:.65em}
+.provider-btn{display:flex;align-items:center;gap:.875em;box-sizing:border-box;width:100%;min-height:3.2em;padding:0 1.1em;border:1px solid var(--border);border-radius:.65em;background:rgb(255 255 255 / .04);color:var(--text);font-family:Inter,system-ui,sans-serif;font-size:1em;font-weight:700;line-height:1.2;text-decoration:none;cursor:pointer;transition:border-color .15s,background-color .15s}
+.provider-btn:hover{border-color:rgb(250 204 21 / .7);background:rgb(250 204 21 / .08);color:var(--text)}
+.provider-btn:active{background:rgb(250 204 21 / .14)}
+.provider-btn svg{flex:none;width:1.5em;height:1.5em}
+.provider-btn span{flex:1;min-width:0;padding-right:1.5em;text-align:center;overflow-wrap:anywhere}
+.login-status:empty{display:none}
+.login-note{margin:1em 0 0;padding:.7em .9em;border:1px solid rgb(250 204 21 / .35);border-radius:.55em;background:rgb(250 204 21 / .06);color:var(--soft);font-size:.9em;overflow-wrap:anywhere}
+.login-legal{margin:1.25em 0 0;font-size:.875em}
+.login-legal a{color:var(--soft)}
+.login-aside{display:none}
+@media(min-width:700px){
+  .login-portal{font-size:clamp(16px,.55vw + 11px,20px)}
+  .login-card{padding:2em}
+  .login-card h1{font-size:2.1em}
+  .provider-btn{min-height:3.4em}
+  .login-options{gap:.75em}
+}
+/* two columns only when the brand panel exists; otherwise the card simply stays centered */
+@media(min-width:860px){
+  .login-portal:has(.login-aside){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,27.5em);gap:clamp(2em,5vw,5.5em);align-items:center;max-width:68em;margin-inline:auto;min-height:min(36em,calc(100vh - 21em));padding-block:3em}
+  .login-portal:has(.login-aside) .login-card{max-width:none;padding:2.25em}
+  .login-portal:not(:has(.login-aside)){align-items:center;min-height:min(30em,calc(100vh - 21em))}
+  .login-aside{display:block}
+  .login-logo{width:5.5em;height:5.5em;margin-bottom:1.5em;border-radius:1em}
+  .login-aside-title{margin:0 0 .5em;color:var(--text);font:900 italic 2.6em/1.08 "Exo 2",Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
+  .login-aside-title span{display:block;color:var(--yellow)}
+  .login-aside-text{margin:0 0 1.4em;max-width:26em;font-size:1.05em;color:var(--soft)}
+  .login-perks{margin:0;padding:0;list-style:none;display:grid;gap:.75em}
+  .login-perks li{position:relative;padding-left:1.4em;color:var(--muted)}
+  .login-perks li::before{content:"";position:absolute;left:0;top:.62em;width:.5em;height:.5em;background:var(--yellow);transform:skewX(-12deg)}
+}
+/* touch devices on a wide layout (phone in "desktop site" mode, tablets): the page is shrunk to fit,
+   so use a larger base size to keep text readable */
+@media(min-width:860px) and (pointer:coarse){
+  .login-portal{font-size:clamp(19px,.55vw + 13px,22px)}
+}
+
+/* ============ account settings: linked sign-in providers ============ */
+.identity-list{margin:1rem 0;padding:0;list-style:none;display:grid;gap:.75rem}
+.identity-row{display:flex;flex-wrap:wrap;align-items:center;gap:.875rem;padding:.875rem 1rem;border:1px solid var(--border);border-radius:.65rem;background:rgb(255 255 255 / .03)}
+.identity-icon svg{display:block;width:1.75rem;height:1.75rem}
+.identity-main{flex:1 1 12rem;min-width:0;display:flex;flex-direction:column;gap:.2rem}
+.identity-main small{color:var(--soft);overflow-wrap:anywhere}
+.identity-main .help{margin:.25rem 0 0}
+.identity-badge{align-self:flex-start;font-size:.75rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.identity-badge.ok{color:#86efac}
+.identity-badge.muted{color:var(--muted)}
+.identity-action{flex:0 0 auto}
+.identity-action button[disabled]{opacity:.45;cursor:not-allowed}
+.identity-confirm{max-width:22rem;padding:.75rem;border:1px solid rgb(250 204 21 / .35);border-radius:.55rem;background:rgb(250 204 21 / .06)}
+.identity-confirm p{margin:0 0 .6rem;font-size:.9rem;color:var(--soft)}
+@media(max-width:34rem){.identity-action{flex:1 1 100%}.identity-action button{width:100%}}
