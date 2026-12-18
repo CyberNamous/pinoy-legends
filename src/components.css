@@ -534,6 +534,7 @@ dialog.post-modal #dialog-content{flex:1 1 auto;min-height:0;overflow-y:auto;ove
 .sd-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
 .sd-card{display:flex;align-items:center;gap:.9rem;min-width:0;padding:.7rem;border:1px solid var(--border);border-radius:12px;background:linear-gradient(160deg,#121f5e 0%,#0a1341 70%);color:var(--text);text-decoration:none;box-shadow:0 12px 28px -16px rgb(0 0 0 / .8);transition:border-color .15s,transform .15s}
 a.sd-card:hover{border-color:rgb(250 204 21 / .65);color:var(--text);transform:translateY(-2px)}
+.sd-placeholder .sd-av{opacity:.85;filter:grayscale(.4)}.sd-placeholder .sd-name{font-style:italic}
 .sd-av{flex:none;width:80px;height:80px;border-radius:12px;object-fit:cover;background:var(--alt);border:2px solid rgb(129 140 248 / .4)}
 .sd-body{display:grid;gap:.3rem;min-width:0}
 .sd-role{display:inline-flex;align-items:center;gap:.3rem;justify-self:start;max-width:100%;padding:.2rem .5rem;border-radius:6px;background:rgb(109 91 255 / .28);color:#dcd6ff;font:700 .72rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em;overflow-wrap:anywhere}
