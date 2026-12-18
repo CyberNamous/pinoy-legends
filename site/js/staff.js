@@ -22,11 +22,17 @@ const ICON = {
 const icon = k => `<svg class="sd-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 const CROWN = '<svg class="sd-crown" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 8l4.5 3.5L12 5l4.5 6.5L21 8l-2 10H5z"/></svg>';
 
-let data = null, view = fromHash(), q = '', role = '', pageNo = 1, loadedAt = 0, error = '';
+let data = null, counts = {}, view = fromHash(), q = '', role = '', pageNo = 1, loadedAt = 0, error = '';
 
 function fromHash() { const h = location.hash.slice(1); return VIEWS.some(v => v[0] === h) ? h : 'overview'; }
 const def = () => VIEWS.find(v => v[0] === view);
 const inView = i => !def()[2] || i.dept === def()[2];
+// Tab badges, stat tiles and "Showing X–Y of Z" are all derived from the same list, so they cannot disagree.
+function tally() {
+  counts = {management: 0, development: 0, moderation: 0, creators: 0, other: 0};
+  for (const i of data.items) counts[i.dept] = (counts[i.dept] || 0) + 1;
+  data.total = data.items.length;
+}
 const viewItems = () => (data?.items || []).filter(inView);
 function filtered() {
   const needle = q.trim().toLowerCase();
@@ -35,7 +41,7 @@ function filtered() {
 
 function card(i) {
   const inner = `<img class="sd-av" src="${esc(i.avatar || FALLBACK)}" alt="" width="96" height="96" loading="lazy" decoding="async"><span class="sd-body"><span class="sd-role">${i.owner ? CROWN : ''}${esc(i.role)}</span><span class="sd-name">${esc(i.name)}</span></span>`;
-  const cls = `sd-card sd-${esc(i.dept)}${i.owner ? ' sd-owner' : ''}`;
+  const cls = `sd-card sd-${esc(i.dept)}${i.owner ? ' sd-owner' : ''}${i.placeholder ? ' sd-placeholder' : ''}`;
   return /^PL\d{12}$/.test(i.uid || '')
     ? `<a class="${cls}" href="/team/${esc(i.uid)}" aria-label="${esc(i.name)}, ${esc(i.role)}. View profile">${inner}</a>`
     : `<div class="${cls}">${inner}</div>`;
@@ -65,7 +71,7 @@ function directoryHTML() {
 }
 
 function overviewHTML() {
-  const c = data.counts, mgmt = data.items.filter(i => i.dept === 'management');
+  const c = counts, mgmt = data.items.filter(i => i.dept === 'management');
   const featured = (mgmt.length ? mgmt : data.items).slice(0, 4);
   const tile = (n, l) => `<div class="sd-stat"><strong>${n}</strong><span>${l}</span></div>`;
   return `<section class="sd-intro"><p>Pinoy Legends is built by a small, dedicated team of developers, moderators, managers and creators. This page lists the people who are officially part of it.</p><div class="sd-stats">${tile(data.total, 'Team members')}${tile(c.management, 'Management')}${tile(c.development, 'Development')}${tile(c.moderation, 'Moderation')}${tile(c.creators, 'Creators')}</div></section>
@@ -77,7 +83,7 @@ function overviewHTML() {
 function render() {
   if (error) { main.innerHTML = `<section class="card wide-text"><h1>Staff directory</h1><p>${esc(error)}</p><button type="button" class="secondary" id="sd-retry">Try again</button></section>`; return; }
   if (!data) { main.innerHTML = '<p class="loading" role="status">Loading the team…</p>'; return; }
-  const tabs = VIEWS.map(v => `<button type="button" role="tab" id="sd-tab-${v[0]}" class="sd-tab" data-view="${v[0]}" aria-selected="${v[0] === view}" aria-controls="sd-panel" tabindex="${v[0] === view ? 0 : -1}">${icon(v[0])}<span>${v[1]}</span><b>${v[2] ? data.counts[v[2]] : data.total}</b></button>`).join('');
+  const tabs = VIEWS.map(v => `<button type="button" role="tab" id="sd-tab-${v[0]}" class="sd-tab" data-view="${v[0]}" aria-selected="${v[0] === view}" aria-controls="sd-panel" tabindex="${v[0] === view ? 0 : -1}">${icon(v[0])}<span>${v[1]}</span><b>${v[2] ? counts[v[2]] : data.total}</b></button>`).join('');
   main.innerHTML = `<section class="sd-hero"><p class="eyebrow">The people behind the project</p><h1>Staff <span>Directory</span></h1><p class="sd-sub">Meet the dedicated team behind Pinoy Legends. <em>Building a stronger community together.</em></p></section>
   <div class="sd-tabs" role="tablist" aria-label="Staff departments">${tabs}</div>
   <div id="sd-panel" role="tabpanel" aria-labelledby="sd-tab-${view}" class="sd-panel">${data.total ? `${view === 'overview' ? overviewHTML() : `<p class="sd-view-desc">${esc(def()[3])}</p>`}${directoryHTML()}` : '<div class="empty">The team roster has not been published yet.</div>'}</div>`;
@@ -94,7 +100,7 @@ function go(v, focusTab) {
 }
 
 async function load() {
-  try { data = await request('/api/staff'); error = ''; loadedAt = Date.now(); }
+  try { data = await request('/api/staff'); if (!Array.isArray(data?.items)) data = {items: []}; tally(); error = ''; loadedAt = Date.now(); }
   catch (e) { error = e.message || 'The team could not be loaded.'; }
   render();
 }
