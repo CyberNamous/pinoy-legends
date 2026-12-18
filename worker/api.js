@@ -49,7 +49,7 @@ export async function teamAvatar(env,uid,request){
  const withPreset=await presetColumn(env);
  const row=await env.DB.prepare(`SELECT u.discord_id,u.avatar${withPreset?',u.avatar_preset':''} FROM users u WHERE u.uid=? AND (u.discord_id=? OR EXISTS(SELECT 1 FROM admins a WHERE a.discord_id=u.discord_id AND a.suspended=0) OR EXISTS(SELECT 1 FROM posts p WHERE p.author_uid=u.uid AND p.visible=1))`).bind(uid,env.OWNER_DISCORD_ID).first();
  const preset=row&&request?presetUrl(row.avatar_preset):'';
- if(preset){try{const a=await env.ASSETS.fetch(new Request(new URL(preset,request.url)));if(a.ok)return new Response(a.body,{headers:{'Content-Type':'image/svg+xml','Cache-Control':'public, max-age=300'}});}catch{}}
+ if(preset){try{const a=await env.ASSETS.fetch(new Request(new URL(preset,request.url)));if(a.ok)return new Response(a.body,{headers:{'Content-Type':'image/png','Cache-Control':'public, max-age=300'}});}catch{}}
  const target=row?avatar(row):null;if(!target)return fallback();
  try{const res=await fetch(target,{cf:{cacheTtl:3600,cacheEverything:true}});if(!res.ok)return fallback();return new Response(res.body,{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=3600'}});}catch{return fallback();}
 }

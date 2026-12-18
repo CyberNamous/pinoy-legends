@@ -1,4 +1,4 @@
-// Built-in anime avatar presets. The ID is the file name (without .svg) in site/assets/avatars/ and is the only
+// Built-in anime avatar presets. The ID is the file name (without .png) in site/assets/avatars/ and is the only
 // value ever stored in users.avatar_preset. Every write is checked against this list; nothing user-supplied is
 // ever turned into a path.
 const LIST = [
@@ -8,10 +8,10 @@ const LIST = [
   ['avatar-10-noah', 'Noah', 'masculine'], ['avatar-11-kyo', 'Kyo', 'masculine'], ['avatar-12-eiji', 'Eiji', 'masculine'],
   ['avatar-13-mika', 'Mika', 'feminine'], ['avatar-14-yuna', 'Yuna', 'feminine'], ['avatar-15-hana', 'Hana', 'feminine'],
   ['avatar-16-aira', 'Aira', 'feminine'], ['avatar-17-mei', 'Mei', 'feminine'], ['avatar-18-luna', 'Luna', 'feminine'],
-  ['avatar-19-nami', 'Nami', 'feminine'], ['avatar-20-rin', 'Rin', 'feminine'], ['avatar-21-emi', 'Emi', 'feminine'],
-  ['avatar-22-suki', 'Suki', 'feminine'], ['avatar-23-kira', 'Kira', 'feminine']
+  ['avatar-19-nami', 'Nami', 'feminine']
+  // Not listed until clean PNG art exists: avatar-20-rin, avatar-21-emi, avatar-22-suki, avatar-23-kira (feminine).
 ];
 export const AVATAR_PRESETS = LIST.map(([id, name, style]) => ({id, name, style}));
 const IDS = new Set(AVATAR_PRESETS.map(p => p.id));
 export const validPreset = id => typeof id === 'string' && IDS.has(id);
-export const presetUrl = id => validPreset(id) ? `/assets/avatars/${id}.svg` : '';
+export const presetUrl = id => validPreset(id) ? `/assets/avatars/${id}.png` : '';
