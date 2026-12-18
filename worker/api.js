@@ -1,6 +1,8 @@
 import {AREAS,avatar,body,checkOrigin,fail,identity,json,publicUser,rate,requireArea,requireOwner} from './auth.js';
 import {loadMaintenance,publicState,maintenanceAdmin} from './maintenance.js';
 import {TEAM_LABELS,SENDER_LINK_DAYS,makeRef,validUid,backfillUids} from './members.js';
+import {staffDirectory,presetColumn} from './staff.js';
+import {presetUrl} from './presets.js';
 export const SETTING_KEYS=['discord_url','official_email','appeals_contact','youtube_url','facebook_url','tiktok_url','x_url','creator_url','creator_title','creator_body','download_mode','download_url','site_title','tagline','testing_status','logo_key','banner_key'];
 const ROLES=['Tank','Fighter','Assassin','Mage','Marksman','Support'];
 const SECTIONS=['hero','announcement_bar','pinned','feed','about','featured','development','updates','community'];
@@ -41,10 +43,13 @@ async function memberSearch(env,user,url){
  const items=rows.results.slice(0,LIMIT).map(r=>{let team=null;if(r.discord_id===env.OWNER_DISCORD_ID)team={name:owner.display_name||r.username,label:owner.role_label};else if(r.role_label!=null&&!r.suspended)team={name:r.display_name||r.username,label:TEAM_LABELS.includes(r.role_label)?r.role_label:'Staff'};const o={uid:r.uid||null,username:r.username,member_since:r.created_at,last_seen:r.last_login,testing_status:r.testing_status,team};if(user.owner)o.discord_id=r.discord_id;return o;});
  return {items,total,more:rows.results.length>LIMIT,offset,hint,query:raw};
 }
-export async function teamAvatar(env,uid){
+export async function teamAvatar(env,uid,request){
  const fallback=()=>new Response(STAR_SVG,{headers:{'Content-Type':'image/svg+xml','Cache-Control':'public, max-age=300'}});
  if(!validUid(uid))return fallback();
- const row=await env.DB.prepare('SELECT u.discord_id,u.avatar FROM users u WHERE u.uid=? AND (u.discord_id=? OR EXISTS(SELECT 1 FROM admins a WHERE a.discord_id=u.discord_id AND a.suspended=0) OR EXISTS(SELECT 1 FROM posts p WHERE p.author_uid=u.uid AND p.visible=1))').bind(uid,env.OWNER_DISCORD_ID).first();
+ const withPreset=await presetColumn(env);
+ const row=await env.DB.prepare(`SELECT u.discord_id,u.avatar${withPreset?',u.avatar_preset':''} FROM users u WHERE u.uid=? AND (u.discord_id=? OR EXISTS(SELECT 1 FROM admins a WHERE a.discord_id=u.discord_id AND a.suspended=0) OR EXISTS(SELECT 1 FROM posts p WHERE p.author_uid=u.uid AND p.visible=1))`).bind(uid,env.OWNER_DISCORD_ID).first();
+ const preset=row&&request?presetUrl(row.avatar_preset):'';
+ if(preset){try{const a=await env.ASSETS.fetch(new Request(new URL(preset,request.url)));if(a.ok)return new Response(a.body,{headers:{'Content-Type':'image/svg+xml','Cache-Control':'public, max-age=300'}});}catch{}}
  const target=row?avatar(row):null;if(!target)return fallback();
  try{const res=await fetch(target,{cf:{cacheTtl:3600,cacheEverything:true}});if(!res.ok)return fallback();return new Response(res.body,{headers:{'Content-Type':'image/webp','Cache-Control':'public, max-age=3600'}});}catch{return fallback();}
 }
@@ -56,6 +61,7 @@ export async function api(request,env,path,ctx) {
  if(path==='/api/feedback'&&method==='POST') {const sender=await identity(request,env);if(!sender)fail(401,'Log in with Discord to send feedback.');const b=await body(request);if(text(b.website,200))return json({ok:true});await rate(request,env,'feedback',5,600);if(!['Suggestion','Feedback','Bug'].includes(b.type))fail(400,'Choose Suggestion, Feedback or Bug.');const message=text(b.message,5000,true),name=text(b.discord_name,100);if(env.TURNSTILE_SECRET){const token=text(b.turnstile_token,2048,true);const form=new FormData();form.set('secret',env.TURNSTILE_SECRET);form.set('response',token);const response=await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify',{method:'POST',body:form});const result=await response.json();if(!result.success||result.hostname!==url.hostname||result.action!=='feedback')fail(400,'Spam verification failed. Please try again.');}if(!sender.uid)fail(500,'Your member ID is not ready yet. Please reload the page and try again.');const nowSec=Math.floor(Date.now()/1000);let ref='';for(let i=0;i<6;i++){ref=makeRef();try{await env.DB.batch([env.DB.prepare('INSERT INTO feedback(type,message,discord_name,ref) VALUES(?,?,?,?)').bind(b.type,message,name,ref),env.DB.prepare('INSERT INTO feedback_senders(ref,uid,created_at) VALUES(?,?,?)').bind(ref,sender.uid,nowSec),env.DB.prepare('DELETE FROM feedback_senders WHERE created_at<?').bind(nowSec-SENDER_LINK_DAYS*86400)]);break;}catch(e){if(i===5||!/UNIQUE|constraint/i.test(String(e.message)))throw e;}}return json({ok:true,ref},201);}
  if(path==='/api/maintenance'&&method==='GET')return json(publicState(await loadMaintenance(env)));
  if(path==='/api/turnstile'&&method==='GET')return json({sitekey:env.TURNSTILE_SECRET?env.TURNSTILE_SITE_KEY||null:null});
+ if(path==='/api/staff'&&method==='GET')return staffDirectory(env);
  const tm=path.match(/^\/api\/team\/(PL\d{12})$/);
  if(tm&&method==='GET'){const p=await teamProfile(env,tm[1]);if(!p)fail(404,'This profile is not available.');const r=json(p);r.headers.set('Cache-Control','public, max-age=60');return r;}
  if(!path.startsWith('/api/admin/'))fail(404,'This API route does not exist.');

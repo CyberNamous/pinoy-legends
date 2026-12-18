@@ -3,6 +3,8 @@ import {body, checkOrigin, fail, identity, json, rate} from './auth.js';
 import {PROVIDERS, loadIdentities, unlinkIdentity} from './identities.js';
 import {googleConfigured} from './google_login.js';
 import {facebookConfigured} from './facebook_login.js';
+import {AVATAR_PRESETS, presetUrl, validPreset} from './presets.js';
+import {presetColumn} from './staff.js';
 
 async function summary(env, user) {
   const identities = await loadIdentities(env, user.discord_id);
@@ -40,6 +42,18 @@ export async function accountRoute(request, env, path) {
     if (!PROVIDERS.includes(b.provider)) fail(400, 'Choose Discord, Google or Facebook to unlink.');
     await unlinkIdentity(env, user, b.provider);
     return json({ok: true, ...await summary(env, {...user, discord_id: (await currentKey(env, user)) })});
+  }
+  if (path === '/api/account/avatar') {
+    const current = validPreset(user.avatar_preset) ? user.avatar_preset : null;
+    if (request.method === 'GET') return json({preset: current, has_discord_avatar: !!user.avatar, presets: AVATAR_PRESETS.map(p => ({...p, url: presetUrl(p.id)}))});
+    if (request.method !== 'POST') fail(405, 'Use GET or POST for this request.');
+    checkOrigin(request);
+    await rate(request, env, 'avatar', 30, 600);
+    const b = await body(request);
+    if (b.preset !== null && !validPreset(b.preset)) fail(400, 'Choose one of the built-in avatars, or use your Discord avatar.');
+    if (!await presetColumn(env)) fail(503, 'Avatar choices are not set up yet. The owner must apply database/migration_avatar_presets.sql to the D1 database.');
+    await env.DB.prepare('UPDATE users SET avatar_preset=? WHERE discord_id=?').bind(b.preset, user.discord_id).run();
+    return json({ok: true, preset: b.preset, avatar: presetUrl(b.preset) || (user.avatar ? '/avatar' : null)});
   }
   fail(404, 'This account route does not exist.');
 }

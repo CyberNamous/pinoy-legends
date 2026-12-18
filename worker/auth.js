@@ -1,4 +1,5 @@
 import {assignUid} from './members.js';
+import {presetUrl} from './presets.js';
 export const AREAS = ['homepage','announcements','news','heroes','creators','staff','inbox','uploads','settings','legal','members','livechat'];
 const enc = new TextEncoder();
 export function fail(status,message) { throw Object.assign(new Error(message),{status}); }
@@ -13,7 +14,7 @@ export async function rate(request,env,area,limit,seconds) {if(!env.SESSION_SECR
 export async function identity(request,env) {if(!configured(env))return null;const token=cookie(request,'pl_session');const [id,sig]=token.split('.');if(!/^[0-9a-f-]{36}$/.test(id||'')||!sig||!equal(await hmac(env.SESSION_SECRET,id),sig))return null;const user=await env.DB.prepare('SELECT u.*,s.id AS session_id FROM sessions s JOIN users u ON u.discord_id=s.discord_id WHERE s.id=? AND s.expires_at>?').bind(id,Math.floor(Date.now()/1000)).first();if(!user)return null;if(!user.uid){try{user.uid=await assignUid(env,user.discord_id);}catch{}}const owner=user.discord_id===env.OWNER_DISCORD_ID;const admin=owner?null:await env.DB.prepare('SELECT * FROM admins WHERE discord_id=?').bind(user.discord_id).first();return {...user,owner,admin_row:admin||null,admin:owner||!!(admin&&!admin.suspended),permissions:owner?Object.fromEntries(AREAS.map(x=>[x,true])):admin&&!admin.suspended?JSON.parse(admin.permissions):{}};}
 export function requireArea(user,area) {if(!AREAS.includes(area))fail(404,'This admin area does not exist.');if(!user)fail(401,'Please log in with Discord.');if(!user.admin||(!user.owner&&!user.permissions[area]))fail(403,'You do not have permission for this area.');}
 export function requireOwner(user) {if(!user?.owner)fail(403,'Only the Owner can manage access and view the activity log.');}
-export function publicUser(user) {if(!user)return null;return {username:user.username,uid:user.uid||null,member_since:user.created_at||null,avatar:user.avatar?'/avatar':null,testing_status:user.testing_status,admin:user.admin,owner:user.owner,permissions:user.permissions};}
+export function publicUser(user) {if(!user)return null;return {username:user.username,uid:user.uid||null,member_since:user.created_at||null,avatar:presetUrl(user.avatar_preset)||(user.avatar?'/avatar':null),testing_status:user.testing_status,admin:user.admin,owner:user.owner,permissions:user.permissions};}
 export function avatar(user) {return user.avatar && /^[a-zA-Z0-9_]+$/.test(user.avatar)?`https://cdn.discordapp.com/avatars/${user.discord_id}/${user.avatar}.webp?size=128`:null;}
 export async function authRoute(request,env,path) {
  const url=new URL(request.url);
