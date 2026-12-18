@@ -13,7 +13,8 @@ import { SEASONAL_CELEBRATIONS, SEASONAL_SETTINGS } from './seasonal-config.js';
 import { resolveSeasonalBanner, remaining, parseOverride } from './seasonal-calendar.js';
 
 const loadedAt = Date.now();
-const override = SEASONAL_SETTINGS.allowDateOverride ? parseOverride(location.search, SEASONAL_SETTINGS.overrideParam) : null;
+const overrideAllowed = SEASONAL_SETTINGS.allowDateOverride === true || (SEASONAL_SETTINGS.overrideHosts || []).includes(location.hostname);
+const override = overrideAllowed ? parseOverride(location.search, SEASONAL_SETTINGS.overrideParam) : null;   // production: ignored unless enabled in config
 /** Visitor's clock, or the preview clock (override date + real elapsed time so the countdown still ticks). */
 const now = () => (override ? new Date(+override + (Date.now() - loadedAt)) : new Date());
 
@@ -60,9 +61,9 @@ function build(res, orig) {
   fig.setAttribute('aria-label', copy.kicker ? `${copy.kicker}: ${celebrating ? copy.celebrateTitle || copy.title : copy.title}` : 'Seasonal celebration');
 
   const art = el('img', 'seasonal-art');
-  art.src = (SEASONAL_SETTINGS.assetBase || '/assets/seasonal/') + (c.art || c.id + '.svg');
+  art.src = (SEASONAL_SETTINGS.assetBase || '/seasonal/') + (c.art || c.id + '.svg');
   art.alt = copy.alt || ''; art.decoding = 'async';
-  art.addEventListener('error', () => clearBanner(document), { once: true });   // asset died after mount -> original returns
+  art.addEventListener('error', () => { console.warn('[seasonal] art failed after mount, restoring original banner:', art.src); clearBanner(document); }, { once: true });   // asset died after mount -> original returns
   fig.appendChild(art);
 
   const cap = el('figcaption', 'seasonal-caption');
@@ -99,7 +100,7 @@ export function mountSeasonalBanner(root = document) {
     if (!slot) return;                                                   // no hero on this page -> nothing to do
     const res = resolveSeasonalBanner(now(), SEASONAL_CELEBRATIONS);
     if (!res) return;                                                    // no celebration today -> original stays
-    const url = (SEASONAL_SETTINGS.assetBase || '/assets/seasonal/') + (res.celebration.art || res.celebration.id + '.svg');
+    const url = (SEASONAL_SETTINGS.assetBase || '/seasonal/') + (res.celebration.art || res.celebration.id + '.svg');
 
     const mount = () => {
       if (my !== token || !slot.isConnected) return;                     // a newer render superseded this one
@@ -114,7 +115,7 @@ export function mountSeasonalBanner(root = document) {
       }, 1000);
     };
     // both promises are already resolved on re-renders, so this mounts in a microtask (before paint) with no flash
-    Promise.all([ensureCss(), preload(url)]).then(mount).catch(() => { /* asset failed: original banner stays */ });
+    Promise.all([ensureCss(), preload(url)]).then(mount).catch(e => { console.warn('[seasonal] ' + (e && e.message) + ' failed to load; original banner kept:', url); });
   } catch (e) {
     try { clearBanner(root); } catch { /* ignore */ }
   }

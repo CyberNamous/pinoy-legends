@@ -2,10 +2,10 @@
  * Pinoy Legends — seasonal banner calendar (THE ONLY FILE TO EDIT to add/retune an occasion).
  *
  * The scheduler (seasonal-calendar.js) is generic: it reads this list and never mentions a celebration by name.
- * To add an occasion, append one object below (and drop its art in /assets/seasonal/). No scheduler changes.
+ * To add an occasion, append one object below (and drop its art in site/seasonal/ — served at /seasonal/<id>.svg). No scheduler changes.
  *
  * Fields
- *   id            unique slug; also the art file name (/assets/seasonal/<id>.svg unless `art` is given)
+ *   id            unique slug; also the art file name (/seasonal/<id>.svg unless `art` is given)
  *   date          when the celebration actually falls, every year. One of:
  *                   { month: 1-12, day: 1-31 }                       fixed date (Feb 29 clamps to Feb 28 in common years)
  *                   { month: 8, nthWeekday: -1, weekday: 1 }         movable: nthWeekday -1 = last, 1..4 = first..fourth; weekday 0=Sun..6=Sat
@@ -26,9 +26,10 @@
 
 export const SEASONAL_SETTINGS = {
   enabled: true,                 // master switch; false = always the original banner
-  allowDateOverride: true,       // enables the ?pl_banner_date=YYYY-MM-DD preview hook (see SEASONAL_BANNERS.md)
-  overrideParam: 'pl_banner_date',
-  assetBase: '/assets/seasonal/',
+  allowDateOverride: false,      // production default OFF. true = the ?seasonal_date=YYYY-MM-DD preview works on every host (see SEASONAL_BANNERS.md)
+  overrideHosts: ['localhost', '127.0.0.1', '[::1]'],   // hosts where the preview hook is always allowed (local verification only)
+  overrideParam: 'seasonal_date',
+  assetBase: '/seasonal/',
   stylesheet: '/css/seasonal.css'
 };
 
