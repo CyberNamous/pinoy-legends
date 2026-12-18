@@ -1,0 +1,418 @@
+{
+  "canvas": "256x256 PNG",
+  "background": [
+    4,
+    9,
+    29
+  ],
+  "counts": {
+    "male": 12,
+    "female": 7,
+    "female_open": 4,
+    "required_total": 23,
+    "delivered": 19
+  },
+  "presets": [
+    {
+      "id": "avatar-01-aki",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-01-aki.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-01-male.png",
+      "legacy_preset_id": "avatar-01-aki",
+      "src_ring": [
+        15,
+        6,
+        253,
+        245
+      ],
+      "scale": 0.96,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-01"
+    },
+    {
+      "id": "avatar-02-ren",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-02-ren.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-02-male.png",
+      "legacy_preset_id": "avatar-02-ren",
+      "src_ring": [
+        13,
+        6,
+        253,
+        245
+      ],
+      "scale": 0.956,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-02"
+    },
+    {
+      "id": "avatar-03-kai",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-03-kai.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-03-male.png",
+      "legacy_preset_id": "avatar-03-kai",
+      "src_ring": [
+        9,
+        6,
+        248,
+        245
+      ],
+      "scale": 0.96,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-03"
+    },
+    {
+      "id": "avatar-04-haru",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-04-haru.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-04-male.png",
+      "legacy_preset_id": "avatar-04-haru",
+      "src_ring": [
+        3,
+        6,
+        246,
+        245
+      ],
+      "scale": 0.9443,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-04"
+    },
+    {
+      "id": "avatar-05-sora",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-05-sora.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-05-male.png",
+      "legacy_preset_id": "avatar-05-sora",
+      "src_ring": [
+        2,
+        6,
+        242,
+        245
+      ],
+      "scale": 0.956,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-05"
+    },
+    {
+      "id": "avatar-06-jin",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-06-jin.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-06-male.png",
+      "legacy_preset_id": "avatar-06-jin",
+      "src_ring": [
+        2,
+        6,
+        238,
+        244
+      ],
+      "scale": 0.964,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-06"
+    },
+    {
+      "id": "avatar-07-riku",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-07-riku.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-07-male.png",
+      "legacy_preset_id": "avatar-07-riku",
+      "src_ring": [
+        15,
+        2,
+        253,
+        237
+      ],
+      "scale": 0.964,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-07"
+    },
+    {
+      "id": "avatar-08-tao",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-08-tao.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-08-male.png",
+      "legacy_preset_id": "avatar-08-tao",
+      "src_ring": [
+        13,
+        2,
+        253,
+        237
+      ],
+      "scale": 0.956,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-08"
+    },
+    {
+      "id": "avatar-09-yuki",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-09-yuki.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-09-male.png",
+      "legacy_preset_id": "avatar-09-yuki",
+      "src_ring": [
+        9,
+        2,
+        248,
+        237
+      ],
+      "scale": 0.96,
+      "ring_diameter_out": 230.4,
+      "swap": "roster slot 09 was a near-exact duplicate of slot 02 -> replaced with zip avatar-09 (brown hair, gold ring)",
+      "former_id": "male-09"
+    },
+    {
+      "id": "avatar-10-noah",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-10-noah.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-10-male.png",
+      "legacy_preset_id": "avatar-10-noah",
+      "src_ring": [
+        3,
+        2,
+        246,
+        237
+      ],
+      "scale": 0.9443,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-10"
+    },
+    {
+      "id": "avatar-11-kyo",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-11-kyo.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-11-male.png",
+      "legacy_preset_id": "avatar-11-kyo",
+      "src_ring": [
+        2,
+        2,
+        242,
+        237
+      ],
+      "scale": 0.956,
+      "ring_diameter_out": 230.4,
+      "swap": "roster slot 11 was a near-exact duplicate of slot 08 (hooded, masked) -> replaced with zip avatar-11 (red headband, grin)",
+      "former_id": "male-11"
+    },
+    {
+      "id": "avatar-12-eiji",
+      "gender": "male",
+      "style": "masculine",
+      "file": "site/assets/avatars/avatar-12-eiji.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-12-male.png",
+      "legacy_preset_id": "avatar-12-eiji",
+      "src_ring": [
+        2,
+        2,
+        238,
+        236
+      ],
+      "scale": 0.9722,
+      "ring_diameter_out": 230.4,
+      "former_id": "male-12"
+    },
+    {
+      "id": "avatar-13-mika",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-13-mika.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-13-female.png",
+      "legacy_preset_id": "avatar-13-mika",
+      "src_ring": [
+        15,
+        2,
+        253,
+        234
+      ],
+      "scale": 0.964,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-01"
+    },
+    {
+      "id": "avatar-14-yuna",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-14-yuna.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-14-female.png",
+      "legacy_preset_id": "avatar-14-yuna",
+      "src_ring": [
+        13,
+        2,
+        253,
+        234
+      ],
+      "scale": 0.956,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-02"
+    },
+    {
+      "id": "avatar-15-hana",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-15-hana.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-15-female.png",
+      "legacy_preset_id": "avatar-15-hana",
+      "src_ring": [
+        9,
+        2,
+        248,
+        234
+      ],
+      "scale": 0.96,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-03"
+    },
+    {
+      "id": "avatar-16-aira",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-16-aira.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-16-female.png",
+      "legacy_preset_id": "avatar-16-aira",
+      "src_ring": [
+        3,
+        2,
+        245,
+        234
+      ],
+      "scale": 0.9481,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-04"
+    },
+    {
+      "id": "avatar-17-mei",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-17-mei.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-17-female.png",
+      "legacy_preset_id": "avatar-17-mei",
+      "src_ring": [
+        2,
+        2,
+        242,
+        234
+      ],
+      "scale": 0.956,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-05"
+    },
+    {
+      "id": "avatar-18-luna",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-18-luna.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-18-female.png",
+      "legacy_preset_id": "avatar-18-luna",
+      "src_ring": [
+        2,
+        2,
+        239,
+        232
+      ],
+      "scale": 0.9681,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-06"
+    },
+    {
+      "id": "avatar-19-nami",
+      "gender": "female",
+      "style": "feminine",
+      "file": "site/assets/avatars/avatar-19-nami.png",
+      "source": "pinoy-legends-anime-png-avatars/avatar-21-female.png",
+      "legacy_preset_id": "avatar-19-nami",
+      "src_ring": [
+        2,
+        2,
+        241,
+        234
+      ],
+      "scale": 0.96,
+      "ring_diameter_out": 230.4,
+      "former_id": "female-07"
+    }
+  ],
+  "open_slots": [
+    {
+      "id": "avatar-20-rin",
+      "gender": "female",
+      "status": "OPEN - needs a clean same-gender portrait",
+      "legacy_preset_id": "avatar-20-rin"
+    },
+    {
+      "id": "avatar-21-emi",
+      "gender": "female",
+      "status": "OPEN - needs a clean same-gender portrait",
+      "legacy_preset_id": "avatar-21-emi"
+    },
+    {
+      "id": "avatar-22-suki",
+      "gender": "female",
+      "status": "OPEN - needs a clean same-gender portrait",
+      "legacy_preset_id": "avatar-22-suki"
+    },
+    {
+      "id": "avatar-23-kira",
+      "gender": "female",
+      "status": "OPEN - needs a clean same-gender portrait",
+      "legacy_preset_id": "avatar-23-kira"
+    }
+  ],
+  "removed_duplicates": [
+    {
+      "roster_slot": 9,
+      "duplicate_of": 2,
+      "gender": "male"
+    },
+    {
+      "roster_slot": 11,
+      "duplicate_of": 8,
+      "gender": "male"
+    },
+    {
+      "roster_slot": 19,
+      "duplicate_of": 14,
+      "gender": "female"
+    },
+    {
+      "roster_slot": 20,
+      "duplicate_of": 15,
+      "gender": "female"
+    },
+    {
+      "roster_slot": 22,
+      "duplicate_of": 16,
+      "gender": "female"
+    },
+    {
+      "roster_slot": 23,
+      "duplicate_of": 14,
+      "gender": "female"
+    }
+  ],
+  "needs_manual_review": [
+    {
+      "file": "avatar-19-female.png",
+      "why": "distinct character (gold hair flower), but ring/face clipped on the right edge"
+    },
+    {
+      "file": "avatar-20-female.png",
+      "why": "distinct character (blonde), but ring clipped on the left/top edges"
+    },
+    {
+      "file": "avatar-22-female.png",
+      "why": "distinct character (cat-ear headband, wink), but ring and hair clipped top/left"
+    },
+    {
+      "file": "avatar-23-female.png",
+      "why": "duplicate of female-05 (silver hair) and clipped"
+    }
+  ]
+}
