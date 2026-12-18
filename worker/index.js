@@ -1,5 +1,6 @@
 import {authRoute,avatar,fail,identity,json} from './auth.js';
 import {api,teamAvatar} from './api.js';
+import {livechatRoute} from './livechat.js';
 import {uploadRoute} from './uploads.js';
 import {loadMaintenance,phaseOf} from './maintenance.js';
 import {googleRoute} from './google_login.js';
@@ -25,13 +26,14 @@ async function route(request,env,ctx){const url=new URL(request.url),path=url.pa
  const maint=await loadMaintenance(env).catch(()=>({})),phase=phaseOf(maint);
  if(phase==='active'){
   if(path==='/profile'){const u=await identity(request,env).catch(()=>null);if(u?.admin)return new Response(null,{status:302,headers:{Location:'/admin','Cache-Control':'no-store'}});}
-  const open=path.startsWith('/auth/')||path==='/login'||path==='/login.html'||path==='/admin'||path.startsWith('/admin/')||(path.startsWith('/api/')&&path!=='/api/feedback'&&path!=='/api/turnstile')||/^\/(css|js|assets)\//.test(path)||path.startsWith('/media/')||path==='/avatar'||/^\/legal\/(terms|privacy)(\.html)?$/.test(path);
+  const open=path.startsWith('/auth/')||path==='/login'||path==='/login.html'||path==='/admin'||path.startsWith('/admin/')||(path.startsWith('/api/')&&path!=='/api/feedback'&&path!=='/api/turnstile'&&!path.startsWith('/api/livechat/'))||/^\/(css|js|assets)\//.test(path)||path.startsWith('/media/')||path==='/avatar'||/^\/legal\/(terms|privacy)(\.html)?$/.test(path);
   if(!open){if(!['GET','HEAD'].includes(request.method))fail(503,'The website is under maintenance. Please try again later.');return maintenancePage(request,env,maint);}
  }
  if(path.startsWith('/auth/facebook/'))return facebookRoute(request,env,path);
  if(path.startsWith('/auth/google/'))return googleRoute(request,env,path);
  if(path.startsWith('/auth/'))return authRoute(request,env,path);
  if(path==='/api/admin/uploads'&&request.method!=='GET')return uploadRoute(request,env,path);
+ if(path==='/api/admin/livechat'||path.startsWith('/api/admin/livechat/')||path.startsWith('/api/livechat/'))return livechatRoute(request,env,path);
  if(path.startsWith('/api/account/'))return accountRoute(request,env,path);
  if(path.startsWith('/api/'))return api(request,env,path,ctx);
  if(!['GET','HEAD'].includes(request.method))fail(405,'This page supports reading only.');
