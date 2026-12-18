@@ -1,0 +1,45 @@
+/*
+ * Seasonal celebration banner. Loaded on demand by /js/seasonal-banner.js, only when a celebration is active,
+ * so it costs nothing the rest of the year. Hand-written (no Tailwind rebuild needed) and CSP-safe (external file).
+ * The banner reuses the .hero-art class, so on desktop it inherits the exact geometry + fade mask of the original
+ * banner image (absolute, right 72%) and on phones the 16:9 block; the rules below only add what is new.
+ * Per-celebration colours arrive as custom properties from seasonal-config.js: --sb-accent, --sb-accent-2, --sb-glow.
+ */
+.seasonal-banner{--sb-accent:#facc15;--sb-accent-2:#eab308;--sb-glow:250 204 21;margin:0;overflow:hidden;isolation:isolate;background:#0b1120;color:#fff}
+@media (max-width:63.999rem){.seasonal-banner{position:relative}}
+.seasonal-art{position:absolute;inset:0;z-index:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.seasonal-banner::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(0deg,rgb(5 10 28 / .96) 0%,rgb(5 10 28 / .84) 44%,rgb(5 10 28 / .3) 80%,rgb(5 10 28 / 0) 100%)}
+.seasonal-caption{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:3px;padding:10px 14px 12px;min-width:0}
+.seasonal-rule{display:none;width:40px;height:3px;border-radius:2px;background:linear-gradient(90deg,var(--sb-accent),var(--sb-accent-2));box-shadow:0 0 12px rgb(var(--sb-glow) / .6)}
+.seasonal-kicker{display:block;font-family:var(--font-display,"Exo 2",Inter,system-ui,sans-serif);font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--sb-accent)}
+.seasonal-title{display:block;font-family:var(--font-display,"Exo 2",Inter,system-ui,sans-serif);font-size:clamp(1.15rem,5vw,1.6rem);font-weight:800;line-height:1.1;color:#fff;text-shadow:0 2px 14px rgb(0 0 0 / .65)}
+.seasonal-message{display:none;max-width:30ch;font-size:14px;line-height:1.4;color:#dbe1f0;text-shadow:0 1px 8px rgb(0 0 0 / .7)}
+.seasonal-count-label{display:block;margin-top:4px;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#dbe1f0}
+.seasonal-countdown{display:flex;gap:6px;margin-top:2px}
+.seasonal-unit{display:flex;flex-direction:column;align-items:center;min-width:44px;padding:3px 6px 4px;border:1px solid rgb(var(--sb-glow) / .55);border-radius:8px;background:rgb(5 10 28 / .72);backdrop-filter:blur(2px)}
+.seasonal-unit b{font-family:var(--font-display,"Exo 2",Inter,system-ui,sans-serif);font-size:1.05rem;font-weight:800;line-height:1.15;color:var(--sb-accent);font-variant-numeric:tabular-nums}
+.seasonal-unit small{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#b4bcd4}
+.seasonal-preview{position:absolute;z-index:3;top:8px;right:8px;padding:2px 9px;border-radius:999px;background:#facc15;color:#0b1120;font-size:11px;font-weight:800;letter-spacing:.02em}
+@media (min-width:40rem){
+  .seasonal-rule{display:block}
+  .seasonal-caption{padding:16px 20px 18px;gap:5px}
+  .seasonal-message{display:block}
+  .seasonal-unit{min-width:54px;padding:4px 8px 5px}
+  .seasonal-unit b{font-size:1.3rem}
+  .seasonal-unit small{font-size:9px}
+}
+@media (min-width:64rem){
+  /* hero text sits on the left; the caption lives in the right-hand half of the art, bottom-right */
+  .seasonal-caption{left:auto;width:min(27rem,66%);align-items:flex-end;text-align:right;padding:28px 34px 30px}
+  .seasonal-title{font-size:clamp(1.7rem,2.5vw,2.5rem)}
+  .seasonal-message{font-size:15px}
+  .seasonal-countdown{gap:8px}
+  .seasonal-unit{min-width:64px;padding:6px 10px 7px}
+  .seasonal-unit b{font-size:1.6rem}
+  .seasonal-banner::before{background:
+    radial-gradient(ellipse 62% 78% at 92% 102%,rgb(5 10 28 / .93) 0%,rgb(5 10 28 / .8) 38%,rgb(5 10 28 / 0) 100%),
+    linear-gradient(0deg,rgb(5 10 28 / .7) 0%,rgb(5 10 28 / 0) 34%)}
+}
+@keyframes seasonal-in{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.seasonal-art{animation:seasonal-in .7s ease both}}
