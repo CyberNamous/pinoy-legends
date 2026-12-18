@@ -30,7 +30,7 @@ const ICONS = {
 };
 const REASONS = {last: 'This is your only sign-in method. Link another one before unlinking it.', admin: 'Owner and admin access is tied to Discord, so it cannot be unlinked.', discord_original: 'Discord can only be the sign-in method an account was created with. To use Discord, log out and log in with Discord.'};
 
-let data = null, confirming = null;
+let data = null, confirming = null, avatarData = null, avatarBusy = false;
 
 function row(p) {
   const name = LABELS[p.provider];
@@ -52,9 +52,17 @@ function row(p) {
   return `<li class="identity-row"><span class="identity-icon">${ICONS[p.provider]}</span><div class="identity-main"><strong>${name}</strong>${detail ? `<small>${detail}</small>` : ''}${status}${hint}</div><div class="identity-action">${action}</div></li>`;
 }
 
+function avatarSection() {
+  if (!avatarData) return '';
+  const cur = avatarData.preset;
+  const group = (title, style) => `<div class="av-group" role="group" aria-label="${title}"><h3>${title}</h3><div class="av-grid">${avatarData.presets.filter(p => p.style === style).map(p => `<button type="button" class="av-opt" data-preset="${esc(p.id)}" aria-pressed="${cur === p.id}" aria-label="${esc(p.name)}"><img src="${esc(p.url)}" alt="" width="72" height="72" loading="lazy" decoding="async"><span>${esc(p.name)}</span></button>`).join('')}</div></div>`;
+  return `<section class="card" id="avatar-card"><h2>Profile avatar</h2><p class="help">Pick a built-in anime avatar, or keep using your Discord avatar. Your choice is shown on your profile, your posts and the Staff page if you are on the team. Nothing is uploaded.</p><div id="avatar-notice" class="message" role="status" aria-live="polite" hidden></div><div class="av-current"><button type="button" class="av-opt av-discord" data-preset="" aria-pressed="${!cur}" ${avatarData.has_discord_avatar ? '' : 'disabled'}><span class="av-discord-i">${ICONS.discord}</span><span>Discord avatar</span></button>${avatarData.has_discord_avatar ? '' : '<p class="help">No Discord avatar is available for this account.</p>'}</div>${group('Masculine designs', 'masculine')}${group('Feminine designs', 'feminine')}</section>`;
+}
+
 function render() {
   main.innerHTML = `<div class="wide-text"><h1>Account settings</h1><p class="page-subtitle">Choose how you sign in to Pinoy Legends. All linked methods open the same account.</p>
   <section class="card"><h2>Sign-in methods</h2><div id="identity-notice" class="message" role="status" aria-live="polite" hidden></div><ul class="identity-list">${data.providers.map(row).join('')}</ul><p class="help">Linking never changes your display name or avatar. Keep at least one method linked so you cannot lock yourself out.</p></section>
+  ${avatarSection()}
   <p><a class="secondary button" href="/profile">Back to profile</a></p></div>`;
 }
 
@@ -98,7 +106,32 @@ document.addEventListener('click', async e => {
   }
 });
 
+async function loadAvatars() {
+  try { avatarData = await request('/api/account/avatar'); render(); } catch { /* signed out, or presets unavailable: the sign-in section still works */ }
+}
+
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-preset]');
+  if (!t || !main.contains(t) || avatarBusy || t.disabled) return;
+  avatarBusy = true;
+  const wanted = t.dataset.preset || null;
+  try {
+    const r = await request('/api/account/avatar', {method: 'POST', body: {preset: wanted}});
+    avatarData.preset = r.preset; render();
+    say2(wanted ? 'Your avatar was updated.' : 'You are using your Discord avatar again.');
+  } catch (err) { say2(err.message, true); }
+  finally { avatarBusy = false; document.querySelector(`[data-preset="${CSS.escape(wanted || '')}"]`)?.focus({preventScroll: true}); }
+});
+
+function say2(message, error = false) {
+  const el = $('#avatar-notice');
+  if (!el) return;
+  el.hidden = !message;
+  notice(el, message, error);
+}
+
 if (await load()) {
+  await loadAvatars();
   const params = new URLSearchParams(location.search), code = params.get('auth_error') || params.get('notice');
   if (code) { say(MESSAGES[code] || 'Something went wrong. Please try again.', params.has('auth_error')); history.replaceState(null, '', location.pathname); }
 }
