@@ -1,0 +1,77 @@
+/* Live Chat + Contact Us layout. Plain CSS on purpose: loaded after /css/style.css, never touched by the Tailwind build.
+   Uses the site's own variables (--card, --border, --text, --muted, --yellow, --sky, --alt, --ink). */
+
+/* ---- Contact grid: Live Chat leads; four channels, mobile-first ---- */
+.contact-grid{grid-template-columns:minmax(0,1fr)}
+.contact-grid>.lc-card{grid-column:1/-1;background:linear-gradient(150deg,#16246a 0%,#0b1445 70%,#080f33 100%);border-color:rgb(250 204 21 / .45)}
+@media(min-width:1024px){.contact-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1280px){.contact-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.contact-grid>form{grid-column:auto}}
+.lc-card .form-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.lc-card .form-actions>*{min-height:44px}
+@media(max-width:639px){.lc-card .form-actions>*{width:100%;justify-content:center;text-align:center}}
+
+.lc-pill{display:inline-flex;align-items:center;gap:10px;margin:0 0 12px;padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:rgb(255 255 255 / .05);color:var(--text);font-weight:700;font-size:14px}
+.lc-dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+.lc-pill[data-state=available] .lc-dot{background:#86efac;box-shadow:0 0 10px #86efac}
+.lc-pill[data-state=full] .lc-dot{background:var(--yellow);box-shadow:0 0 10px var(--yellow)}
+.lc-pill[data-state=unavailable] .lc-dot{background:#fca5a5}
+.lc-report{margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.lc-report h3{margin:0 0 6px}
+.lc-report textarea{min-height:140px;resize:vertical}
+
+/* ---- Chat window ---- */
+.lc-window{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;min-width:0;background:var(--card,#0c1745);color:var(--text);padding-bottom:env(safe-area-inset-bottom)}
+.lc-head{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--bar,#08123a);border-bottom:1px solid var(--border);flex:none}
+.lc-title{display:flex;flex-direction:column;min-width:0;flex:1;line-height:1.25;padding:0 6px}
+.lc-title strong{font-family:var(--font-display,inherit);text-transform:uppercase;font-style:italic;color:var(--yellow)}
+.lc-title span{font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lc-icon{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:10px;background:transparent;color:var(--text);font-size:22px;line-height:1}
+.lc-icon:hover{background:rgb(255 255 255 / .08);color:var(--yellow)}
+.lc-body{display:flex;flex-direction:column;flex:1;min-height:0}
+.lc-messages{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px 12px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch}
+.lc-msg{max-width:86%;padding:8px 12px;border-radius:14px;overflow-wrap:anywhere}
+.lc-msg p{margin:2px 0;white-space:pre-wrap;color:inherit}
+.lc-msg .lc-who{font-size:12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;opacity:.8}
+.lc-msg time{display:block;font-size:11px;opacity:.7;text-align:right}
+.lc-msg.me{align-self:flex-end;background:linear-gradient(180deg,#fde68a,#facc15 60%,#eab308);color:var(--ink,#0a1024);border-bottom-right-radius:4px}
+.lc-msg.them{align-self:flex-start;background:var(--alt,#18276b);color:var(--text);border-bottom-left-radius:4px}
+.lc-notice{margin:0 12px 8px;padding:8px 12px;font-size:14px}
+.lc-footer{flex:none;padding:8px 12px 12px;border-top:1px solid var(--border);background:var(--bar,#08123a)}
+.lc-composer{display:flex;gap:8px;align-items:flex-end}
+.lc-composer textarea{flex:1;min-height:44px;max-height:120px;resize:none;font-size:16px;margin:0}
+.lc-composer button{min-height:44px;min-width:72px}
+.lc-foot-actions{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.lc-link{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--soft);font-size:14px;text-decoration:underline}
+.lc-link:hover{color:var(--yellow)}
+.lc-min,.lc-max,.lc-x{display:none}
+body.lc-open{overflow:hidden}
+
+@media(min-width:640px){
+  .lc-window{inset:auto 20px 20px auto;width:min(380px,calc(100vw - 40px));height:min(560px,calc(100dvh - 40px));border:1px solid rgb(250 204 21 / .45);border-radius:14px;box-shadow:0 24px 60px -12px rgb(0 0 0 / .8);overflow:hidden;padding-bottom:0}
+  .lc-window[data-size=max]{width:min(780px,calc(100vw - 40px));height:calc(100dvh - 40px)}
+  .lc-window[data-size=min]{height:auto}
+  .lc-window[data-size=min] .lc-body{display:none}
+  .lc-back{display:none}
+  .lc-min,.lc-max,.lc-x{display:inline-flex}
+  body.lc-open{overflow:auto} /* floating window never traps page scroll or navigation */
+}
+
+/* ---- Staff console (admin panel) ---- */
+.lcc{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:1024px){.lcc{grid-template-columns:minmax(280px,360px) minmax(0,1fr);align-items:start}}
+.lcc-queue{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.lcc-room{display:grid;grid-template-columns:1fr auto;gap:2px 10px;width:100%;min-height:44px;text-align:left;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgb(255 255 255 / .04);color:var(--text)}
+.lcc-room:hover,.lcc-room.is-open{border-color:var(--yellow);background:rgb(250 204 21 / .08)}
+.lcc-room .lcc-slot{grid-column:1/-1;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lcc-room .lcc-preview{grid-column:1/-1;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lcc-badge{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:800;background:rgb(255 255 255 / .1);color:var(--soft)}
+.lcc-badge.wait{background:rgb(250 204 21 / .18);color:var(--yellow)}
+.lcc-badge.mine{background:rgb(134 239 172 / .18);color:#86efac}
+.lcc-pane{min-width:0}
+.lcc-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.lcc-head h2{margin:0;overflow-wrap:anywhere}
+.lcc-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.lcc-messages{max-height:min(55dvh,520px);min-height:200px;border:1px solid var(--border);border-radius:10px;background:var(--bg,#040a22)}
+.lcc-pane .lc-composer{margin-top:12px}
+.lcc-pane .lc-composer textarea{min-height:64px;font-size:16px}
+.tag.support-report{background:var(--yellow);color:var(--ink,#0a1024)}
